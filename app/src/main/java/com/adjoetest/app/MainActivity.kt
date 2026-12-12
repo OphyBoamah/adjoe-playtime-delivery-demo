@@ -4,13 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.adjoetest.app.ui.OrderTrackingRoute
+import com.adjoetest.app.ui.OrderTrackingViewModel
 import com.adjoetest.app.ui.theme.QuickBiteTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,18 +15,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
+        val gateway = (application as QuickBiteApp).container.playtimeGateway
+
         setContent {
             QuickBiteTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(text = "QuickBite")
-                    }
-                }
+                val viewModel: OrderTrackingViewModel = viewModel(
+                    factory = OrderTrackingViewModel.factory(gateway),
+                )
+                OrderTrackingRoute(viewModel = viewModel)
             }
         }
     }
