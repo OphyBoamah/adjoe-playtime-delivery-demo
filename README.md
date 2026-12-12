@@ -10,7 +10,7 @@ A Jetpack Compose food-delivery order-tracking app demonstrating a production-st
 
 ## What this demo shows
 
-While a QuickBite customer waits 18 minutes for their food delivery, an **Earn while you wait** game carousel embedded directly on the live order-tracking screen lets them discover games and earn delivery credits. Once the order is delivered, the discovery carousel collapses out of the way while **Your games** stays visible so they can keep playing installed titles.
+While a QuickBite customer waits 25 minutes for their food delivery, an **Earn while you wait** game carousel embedded directly on the live order-tracking screen lets them discover games and earn delivery credits. Once the order is delivered, the discovery carousel collapses out of the way while **Your games** stays visible so they can keep playing installed titles.
 
 For deeper context, see [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md) and [docs/WHY_DELIVERY.md](docs/WHY_DELIVERY.md).
 
@@ -167,7 +167,7 @@ An equivalent iOS implementation follows the same Quick-Start Custom UI flow usi
     ├── main/java/com/adjoetest/app/
     │   ├── QuickBiteApp.kt    # Application.onCreate + Playtime.initPlaytime
     │   ├── MainActivity.kt    # Compose host
-    │   ├── order/             # OrderSimulator (18-min countdown, 4 stages)
+    │   ├── order/             # OrderSimulator (25-min countdown, 4 stages)
     │   ├── playtime/          # PlaytimeGateway, AdjoePlaytimeGateway, CampaignMapper, models
     │   ├── ui/                # OrderTrackingScreen, ViewModel, VisibilityTracking, StatusPanel
     │   └── user/              # UserIdStore (persistent UUID v4)

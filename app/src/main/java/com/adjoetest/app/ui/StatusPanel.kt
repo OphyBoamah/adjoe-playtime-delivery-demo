@@ -151,7 +151,7 @@ fun StatusPanelContent(
                 fontFamily = FontFamily.Monospace,
             )
 
-            val recentCalls = callLogs.takeLast(20).asReversed()
+            val recentCalls = callLogs.take(20)
             if (recentCalls.isEmpty()) {
                 Text(
                     text = "No SDK calls recorded yet.",

@@ -24,6 +24,8 @@ import com.adjoetest.app.playtime.PlaytimeErrorKind
 import com.adjoetest.app.playtime.SdkCallLog
 import com.adjoetest.app.playtime.SdkStatusUi
 import com.adjoetest.app.ui.theme.QuickBiteTheme
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Rule
 import org.junit.Test
@@ -284,18 +286,6 @@ class OrderTrackingScreenshotTest {
         val baseTimeMs = 1_750_000_000_000L
         val callLogs = listOf(
             SdkCallLog(
-                timestampMs = baseTimeMs,
-                method = "Playtime.init",
-                success = true,
-                detail = "userId=demo_user_4821",
-            ),
-            SdkCallLog(
-                timestampMs = baseTimeMs + 3_000L,
-                method = "PlaytimeStudio.getCampaigns",
-                success = true,
-                detail = "2 campaigns",
-            ),
-            SdkCallLog(
                 timestampMs = baseTimeMs + 8_000L,
                 method = "PlaytimeStudio.getInstalledCampaigns",
                 success = false,
@@ -305,6 +295,18 @@ class OrderTrackingScreenshotTest {
                     isRetryable = true,
                     message = "Request timed out",
                 ),
+            ),
+            SdkCallLog(
+                timestampMs = baseTimeMs + 3_000L,
+                method = "PlaytimeStudio.getCampaigns",
+                success = true,
+                detail = "2 campaigns",
+            ),
+            SdkCallLog(
+                timestampMs = baseTimeMs,
+                method = "Playtime.initPlaytime",
+                success = true,
+                detail = "userId=demo_user_4821",
             ),
         )
         val backgroundState = OrderTrackingState(
@@ -349,6 +351,7 @@ class OrderTrackingScreenshotTest {
 
         composeTestRule.onRoot().captureRoboImage(
             filePath = screenshotPath("08_status_panel.png"),
+            roborazziOptions = roborazziOptions,
         )
     }
 
@@ -360,9 +363,18 @@ class OrderTrackingScreenshotTest {
         }
         composeTestRule.onRoot().captureRoboImage(
             filePath = screenshotPath(fileName),
+            roborazziOptions = roborazziOptions,
         )
     }
 
     private fun screenshotPath(fileName: String): String =
         File("../docs/screenshots", fileName).path
+
+    private companion object {
+        // Small threshold absorbs minor cross-OS font anti-aliasing differences between macOS and Linux CI.
+        @OptIn(ExperimentalRoborazziApi::class)
+        val roborazziOptions = RoborazziOptions(
+            compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f),
+        )
+    }
 }
