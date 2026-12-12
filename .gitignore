@@ -1,5 +1,6 @@
 # Gradle
 .gradle/
+.kotlin/
 build/
 app/build/
 !gradle/wrapper/gradle-wrapper.jar
@@ -22,6 +23,7 @@ local.properties
 
 # OS files
 .DS_Store
+docs/screenshots/*_compare.png
 Thumbs.db
 
 # Profiling and native build
