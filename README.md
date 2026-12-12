@@ -12,7 +12,15 @@ A minimal Jetpack Compose food-delivery order-tracking app demonstrating a live 
 
 While a customer waits 25 minutes for their food delivery, an **Earn while you wait** carousel (`StudioPlacement.OrderPage`, `DisplayFormat.Carousel`) lets them discover partner games and earn delivery credits. Once the order arrives, the carousel collapses while **Your games** stays visible so they can keep playing installed titles.
 
-> **Screenshots below** are Roborazzi JVM test renders using sample data. The shipped APK runs live adjoe SDK calls only with no fake campaign data.
+### Live Demo
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="Live QuickBite adjoe Playtime Studio demo" width="280" />
+</p>
+
+### UI States (Roborazzi test renders)
+
+> The static screenshots below are Roborazzi JVM test renders using sample data. The shipped APK runs live adjoe SDK calls only with no fake campaign data.
 
 | First launch & consent | Loading skeletons | Promoted campaign carousel | Your games states |
 | :---: | :---: | :---: | :---: |
